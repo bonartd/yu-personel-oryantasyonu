@@ -48,4 +48,4 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - **Planlanan dizinler** (`src/`, `asistan/`, `api/`, `rag/`, `scripts/`) henüz oluşturulmadı; AGENTS.md'deki düzen öneridir.
   - **RAG kaynakları:** Hangi yönetmelikler ve kampüs belgeleri kullanılacak, herkese açık olabilirler mi? Belirlenmedi.
 - **Sıradaki adım:** (1) Teknoloji ve depo görünürlüğü kararını verin. (2) bonartd şifrelenmemiş kaynağı ve şifreleme betiğini depoya eklesin. (3) AsistanYU sohbet penceresi (sol alt) için ön yüz iskeleti. (4) AI for YU API anahtarı açılıp Worker sırrı olarak girilsin; RAG belgeleri toplansın.
-- **Commit:** (bu kaydın commit'i; `git log --grep "Ekip çalışma altyapısı"` ile bulunur)
+- **Commit:** c4784cf
