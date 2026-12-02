@@ -105,4 +105,4 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
 - **Yapılan iş:** Asistanı gerçek AI for YU'ya bağlama başladı. `api/wrangler.toml`'a AI for YU taban adresi ve model (`qwen3.5:4b`, AI for YU belgelerindeki örnek; henüz `/v1/models` ile doğrulanmadı) yazıldı. AI for YU `/health` yanıt veriyor. `npm test` geçti.
 - **Yapılmayanlar:** Worker hâlâ **yayınlanmadı** ve `AIFORYU_API_KEY` sırrı girilmedi; gerçek yanıt denenmedi. `asistan/deneme.html` hâlâ yerel adresi gösteriyor.
 - **Sıradaki adım:** Hesap sahibi: aiforyu.com → API'de anahtar açar; `cd api && npm run deploy`; `npx wrangler@4 secret put AIFORYU_API_KEY`. Sonra: `/saglik` ve gerçek bir soru denenir, model `/v1/models` ile doğrulanır, `deneme.html`'in `data-api`'si Worker adresine çevrilir, TumSiteler kaydı güncellenir.
-- **Commit:** bekliyor
+- **Commit:** 1909aed
