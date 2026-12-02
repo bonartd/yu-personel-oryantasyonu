@@ -1,5 +1,8 @@
 # YU Personel Oryantasyonu
 
+> 🚚 **Bu depo taşındı (2026-12-02).** Yeni depo: https://github.com/snmzzcenk/yu-personel-oryantasyonu (private) · Yeni canlı adres: https://snmzzcenk.github.io/yu-personel-oryantasyonu/
+> **Buraya artık push etmeyin.** Uzak adresi değiştirin: `git remote set-url origin https://github.com/snmzzcenk/yu-personel-oryantasyonu.git`
+
 > ⚠️ **Önce [TEAM_STATUS.md](TEAM_STATUS.md)'yi oku.** Bu projeyi birden fazla kişi, farklı yapay zekâ araçlarıyla geliştiriyor. Kim neyle meşgul ve son ne yapıldı orada yazar. Kurallar: [AGENTS.md](AGENTS.md).
 
 Yaşar Üniversitesi yeni personel oryantasyonu için yapay zekâ destekli web sayfası. Sayfa düzenine ek olarak sol altta yazıyla yanıt veren **AsistanYU** sohbet penceresi yer alacak; asistan yönetmelikler ve kampüs bilgisine (RAG) dayanarak yanıt verecek.

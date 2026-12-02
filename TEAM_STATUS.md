@@ -149,3 +149,10 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - Aynı gün ayrıca: kapanış görseli, üst menü (Oryantasyon Videosu, Kampüs Turu, Kontrol Listesi, SSS), footer Hızlı Bağlantılar (Yaşar Üniversitesi, EBYS, YU REHBER), kartlarda iki cümle + Detay'da tam metin, arama metni güncellendi.
 - **Sıradaki adım:** AsistanYU penceresi sayfaya bağlanacaksa kaynak üzerinden Burçin'e iletilmeli; private kaynak deposu kararı hâlâ açık.
 - **Commit:** 18420ed
+
+### 2026-12-02 12:45 — Cenk (Claude Code)
+- **Durum:** Tamamlandı
+- **Dosyalar:** README.md, TEAM_STATUS.md
+- **Yapılan iş:** **Bu depo taşındı.** Yeni depo: `snmzzcenk/yu-personel-oryantasyonu` (private; tüm geçmiş orada). Yeni canlı adres: https://snmzzcenk.github.io/yu-personel-oryantasyonu/ . Bu depodaki defter bundan sonra güncel değildir; güncel defter yeni depodadır.
+- **Sıradaki adım:** Buraya push etmeyin. `git remote set-url origin https://github.com/snmzzcenk/yu-personel-oryantasyonu.git`. Burçin: daveti kabul et, sonra bu depoyu arşivle ve Pages yayınını kapat.
+- **Commit:** (bu commit)
