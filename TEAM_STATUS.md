@@ -60,4 +60,4 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - Pencere `index.html`'e bağlı değil (şifreli çıktının kaynağı depoda yok). `asistan/deneme.html` yalnız deneme sayfasıdır; `data-api` yerel adresi gösterir.
   - Hız sınırı bellek içi ve yaklaşık. Worker uçları site şifresinin arkasında değil; yalnız köken ve hız sınırıyla korunuyor.
 - **Sıradaki adım:** (1) Hesap sahibi aiforyu.com → API'de "YU Personel Oryantasyonu" için anahtar açsın; taban adres ve model `wrangler.toml`'a, anahtar `wrangler secret put` ile girilsin; sonra `cd api && npm run deploy`. (2) Yönetmelik ve kampüs belgeleri `rag/kaynaklar/`'a Markdown olarak eklensin (depo public: yalnız herkese açık belgeler). (3) bonartd site kaynağını eklesin ve pencereyi sayfaya bağlasın (`data-api` = Worker adresi). (4) Depo görünürlüğü kararı hâlâ açık.
-- **Commit:** bekliyor
+- **Commit:** 6f15689
