@@ -67,7 +67,8 @@ Proje: **YU Personel Oryantasyonu web sayfası** — Yaşar Üniversitesi yeni p
 - **AsistanYU arka ucu:** `api/` — Cloudflare Worker. `POST /sohbet` soruyu alır, `rag/parcalar.json` içinden ilgili parçaları seçer (anahtar sözcük eşleşmesi; gömme yok) ve **AI for YU API**'sine (OpenAI uyumlu) iletir. `GET /saglik` durum verir.
 - **Koruma:** izinli kökenler (`IZINLI_KOKENLER`), IP başına dakika sınırı (bellek içi, yaklaşık), istek boyutu ve soru uzunluğu sınırı.
 - **Sır:** `AIFORYU_API_KEY` yalnız Worker sırrıdır (`npx wrangler@4 secret put AIFORYU_API_KEY`; hesap sahibi girer). Tarayıcıya, depoya, sohbete konmaz. Yerel deneme için `api/.dev.vars` (depoya girmez).
-- **Yer tutucular:** `rag/kaynaklar/` boş; Worker **yayınlanmadı** ve `AIFORYU_API_KEY` sırrı girilmedi. `AIFORYU_MODEL` (`qwen3.5:4b`) henüz `/v1/models` ile doğrulanmadı.
+- **Worker adresi:** https://yu-oryantasyon-asistan.evren-vekil.workers.dev (yayında, 2026-12-02). Sayfaya eklerken `data-api` bu adrestir.
+- **Yer tutucular:** `rag/kaynaklar/` boş; `AIFORYU_API_KEY` sırrı girilmedi (girilene kadar `/sohbet` 503 döner). `AIFORYU_MODEL` (`qwen3.5:4b`) henüz `/v1/models` ile doğrulanmadı.
 - Mevcut AsistanYU projesi (`snmzzcenk/asistanyu`, sesli asistan) ayrı bir sistemdir; kod taşımadan önce sor.
 
 ### Nasıl çalıştırılır (yerel)
@@ -86,7 +87,7 @@ AsistanYU'yu yerelde denemek için (ayrı bir uçbirimde):
 cd api && npm run dev
 ```
 
-Sonra `http://localhost:8000/asistan/deneme.html`. Gerçek yanıt için `api/.dev.vars` doldurulmalı (`api/.dev.vars.example`). Ağ gerektirmeyen denemeler: `cd api && npm test`.
+`asistan/deneme.html` (`http://localhost:8000/asistan/deneme.html`) yayındaki Worker'a bağlıdır; yerel Worker'ı denemek için `data-api`'yi geçici olarak `http://localhost:8787` yap ve `api/.dev.vars` doldur (`api/.dev.vars.example`). Ağ gerektirmeyen denemeler: `cd api && npm test`.
 
 RAG kaynağı ekledikten sonra: `node scripts/rag-derle.mjs` (bkz. `rag/kaynaklar/README.md`).
 

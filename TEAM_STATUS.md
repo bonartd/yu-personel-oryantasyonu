@@ -12,7 +12,7 @@ Kim hangi dosyalar üzerinde çalışıyor? Burada başkasının adına kayıtl�
 
 | Kim | Araç | Dosyalar | Başlangıç (YYYY-AA-GG SS:DD) |
 |---|---|---|---|
-| Cenk | Claude Code | asistan/deneme.html, AGENTS.md, README.md | 2026-12-02 12:10 |
+| | | | |
 
 <!-- Satır örneği:
 | Ayşe | Cursor | asistan/sohbet.js, asistan/sohbet.css | 2026-12-03 10:15 |
@@ -106,3 +106,11 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
 - **Yapılmayanlar:** Worker hâlâ **yayınlanmadı** ve `AIFORYU_API_KEY` sırrı girilmedi; gerçek yanıt denenmedi. `asistan/deneme.html` hâlâ yerel adresi gösteriyor.
 - **Sıradaki adım:** Hesap sahibi: aiforyu.com → API'de anahtar açar; `cd api && npm run deploy`; `npx wrangler@4 secret put AIFORYU_API_KEY`. Sonra: `/saglik` ve gerçek bir soru denenir, model `/v1/models` ile doğrulanır, `deneme.html`'in `data-api`'si Worker adresine çevrilir, TumSiteler kaydı güncellenir.
 - **Commit:** 1909aed
+
+### 2026-12-02 12:20 — Cenk (Claude Code)
+- **Durum:** Devam ediyor (anahtar bekleniyor)
+- **Dosyalar:** asistan/deneme.html, AGENTS.md, README.md, TEAM_STATUS.md
+- **Yapılan iş:** AsistanYU Worker'ı yayınlandı: https://yu-oryantasyon-asistan.evren-vekil.workers.dev (Cloudflare, ücretsiz plan). Canlıda denendi: `/saglik` 200 (`hazir: false`), izinli kökenden `/sohbet` 503 "henüz yapılandırılmadı", izinsiz kökenden 403. `asistan/deneme.html` yayındaki Worker'a bağlandı.
+- **Yapılmayanlar:** `AIFORYU_API_KEY` sırrı girilmedi; gerçek AI for YU yanıtı hâlâ denenmedi, model doğrulanmadı. `rag/kaynaklar/` boş. Pencere `index.html`'e bağlı değil.
+- **Sıradaki adım:** Hesap sahibi `cd api && npx wrangler@4 secret put AIFORYU_API_KEY` ile anahtarı girer (yeniden yayın gerekmez). Sonra gerçek soru denenir; model `/v1/models` ile doğrulanır.
+- **Commit:** bekliyor

@@ -11,8 +11,8 @@
 <body>
 <h1>AsistanYU deneme sayfası</h1>
 <p>Bu sayfa yalnız sohbet penceresini denemek içindir; oryantasyon sitesinin parçası değildir. Pencere sol altta açılır.</p>
-<p>Yerel Worker ile denemek için: <code>cd api &amp;&amp; npm run dev</code>, sonra bu sayfayı <code>http://localhost:8000/asistan/deneme.html</code> adresinden aç.</p>
-<!-- data-api: yerel Worker. Canlıda Worker adresi yazılır (YER TUTUCU: Worker henüz yayınlanmadı). -->
-<script src="asistan.js" data-api="http://localhost:8787" defer></script>
+<p>Pencere yayındaki AsistanYU Worker'ına bağlıdır. Yerelde <code>http://localhost:8000/asistan/deneme.html</code> adresinden açılmalıdır (Worker yalnız izinli adreslerden gelen istekleri kabul eder).</p>
+<!-- data-api: yayındaki Worker. Yerel Worker ile denemek için geçici olarak http://localhost:8787 yaz (commit etme). -->
+<script src="asistan.js" data-api="https://yu-oryantasyon-asistan.evren-vekil.workers.dev" defer></script>
 </body>
 </html>

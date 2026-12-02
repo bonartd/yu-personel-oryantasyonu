@@ -15,7 +15,7 @@ Yaşar Üniversitesi yeni personel oryantasyonu için yapay zekâ destekli web s
 | Şifreli oryantasyon sayfası (`index.html`) | Yayında (demo) |
 | Ekip çalışma altyapısı | Kuruldu |
 | AsistanYU sohbet penceresi (`asistan/`) | Yazıldı; sayfaya **henüz bağlı değil** |
-| AsistanYU arka ucu (`api/`, Cloudflare Worker) | Yazıldı; **yayınlanmadı** (AI for YU adresi, modeli ve anahtarı yer tutucu) |
+| AsistanYU arka ucu (`api/`, Cloudflare Worker) | Yayında: https://yu-oryantasyon-asistan.evren-vekil.workers.dev — **AI for YU anahtarı girilmedi**, henüz yanıt vermiyor |
 | RAG (yönetmelikler + kampüs) | Altyapı hazır; `rag/kaynaklar/` **boş (yer tutucu)** |
 | Teknoloji | Statik ön yüz + Cloudflare Worker + AI for YU (karar: 2026-12-02) |
 
