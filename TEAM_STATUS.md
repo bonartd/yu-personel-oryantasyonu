@@ -76,3 +76,14 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - Enerji Yönetim Sistemi eğitimi için üniversite sitesinde sayfa bulunamadı; video etiketi İK kartındaki "Farkındalık eğitimleri"ni vurguluyor.
 - **Sıradaki adım:** (1) Private kaynak deposu kararı verilsin; verilince kaynak + betik oraya taşınsın. (2) AsistanYU penceresi sayfaya bağlanacaksa bu, kaynak üzerinden yapılmalı (şifreli `index.html` elle düzenlenemez).
 - **Commit:** a54750e, 4b0da54, 59d1eaf, 4667942
+
+### 2026-12-02 09:37 — Burçin (Claude Code)
+- **Durum:** Tamamlandı
+- **Dosyalar:** index.html (şifreli çıktı), TEAM_STATUS.md
+- **Yapılan iş:**
+  - Durak kartları yatay tasarıma geçti: solda durak no, birim adı ve konum; sağda "Personel Oryantasyonu Seslendirme Metni - TAM" belgesindeki birim metni. Tur geçiş ifadeleri ("ilk durağımız", "sırada", "burası", "şimdi … geçiyoruz" vb.) çıkarılıp cümleler birim adıyla başlayacak şekilde düzenlendi.
+  - Her kartta "Detay" düğmesi: birim web sayfası, belgeler/formlar/siteler ve e-posta açılır panelde. Videodaki etikete tıklanınca ilgili kartın Detay paneli otomatik açılıyor ve ilgili bağlantı vurgulanıyor.
+  - Vurgulanan kartta parıltının iki kez geçmesi düzeltildi (tek geçiş).
+  - YÜTAM konumu teyit edildi: **Y Blok, -2. kat** (önceki kayıttaki açık soru kapandı).
+- **Sıradaki adım:** Önceki kayıttaki "private kaynak deposu" kararı hâlâ açık.
+- **Commit:** b178c70, 553972b
