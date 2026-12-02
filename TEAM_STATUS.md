@@ -113,4 +113,4 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
 - **Yapılan iş:** AsistanYU Worker'ı yayınlandı: https://yu-oryantasyon-asistan.evren-vekil.workers.dev (Cloudflare, ücretsiz plan). Canlıda denendi: `/saglik` 200 (`hazir: false`), izinli kökenden `/sohbet` 503 "henüz yapılandırılmadı", izinsiz kökenden 403. `asistan/deneme.html` yayındaki Worker'a bağlandı.
 - **Yapılmayanlar:** `AIFORYU_API_KEY` sırrı girilmedi; gerçek AI for YU yanıtı hâlâ denenmedi, model doğrulanmadı. `rag/kaynaklar/` boş. Pencere `index.html`'e bağlı değil.
 - **Sıradaki adım:** Hesap sahibi `cd api && npx wrangler@4 secret put AIFORYU_API_KEY` ile anahtarı girer (yeniden yayın gerekmez). Sonra gerçek soru denenir; model `/v1/models` ile doğrulanır.
-- **Commit:** bekliyor
+- **Commit:** c9f9147
