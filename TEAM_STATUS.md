@@ -12,7 +12,7 @@ Kim hangi dosyalar üzerinde çalışıyor? Burada başkasının adına kayıtl�
 
 | Kim | Araç | Dosyalar | Başlangıç (YYYY-AA-GG SS:DD) |
 |---|---|---|---|
-| Cenk | Claude Code | api/wrangler.toml, asistan/deneme.html, AGENTS.md, README.md | 2026-12-02 11:30 |
+| | | | |
 
 <!-- Satır örneği:
 | Ayşe | Cursor | asistan/sohbet.js, asistan/sohbet.css | 2026-12-03 10:15 |
@@ -98,3 +98,11 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - Footer: "Örnek birimler" sütunu ve "Hızlı bağlantılar" başlığı kaldırıldı.
 - **Sıradaki adım:** Private kaynak deposu kararı hâlâ açık.
 - **Commit:** e5bd987, d3c5785
+
+### 2026-12-02 11:45 — Cenk (Claude Code)
+- **Durum:** Devam ediyor (hesap sahibinin adımı bekleniyor)
+- **Dosyalar:** api/wrangler.toml, AGENTS.md, TEAM_STATUS.md
+- **Yapılan iş:** Asistanı gerçek AI for YU'ya bağlama başladı. `api/wrangler.toml`'a AI for YU taban adresi ve model (`qwen3.5:4b`, AI for YU belgelerindeki örnek; henüz `/v1/models` ile doğrulanmadı) yazıldı. AI for YU `/health` yanıt veriyor. `npm test` geçti.
+- **Yapılmayanlar:** Worker hâlâ **yayınlanmadı** ve `AIFORYU_API_KEY` sırrı girilmedi; gerçek yanıt denenmedi. `asistan/deneme.html` hâlâ yerel adresi gösteriyor.
+- **Sıradaki adım:** Hesap sahibi: aiforyu.com → API'de anahtar açar; `cd api && npm run deploy`; `npx wrangler@4 secret put AIFORYU_API_KEY`. Sonra: `/saglik` ve gerçek bir soru denenir, model `/v1/models` ile doğrulanır, `deneme.html`'in `data-api`'si Worker adresine çevrilir, TumSiteler kaydı güncellenir.
+- **Commit:** bekliyor
