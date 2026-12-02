@@ -14,9 +14,10 @@ Yaşar Üniversitesi yeni personel oryantasyonu için yapay zekâ destekli web s
 |---|---|
 | Şifreli oryantasyon sayfası (`index.html`) | Yayında (demo) |
 | Ekip çalışma altyapısı | Kuruldu |
-| AsistanYU sohbet penceresi (sol alt) | Planlandı — **yer tutucu** |
-| RAG (yönetmelikler + kampüs) | Planlandı — **yer tutucu** |
-| Teknoloji kararı (PHP / statik + Cloudflare Worker) | **Karar bekliyor** |
+| AsistanYU sohbet penceresi (`asistan/`) | Yazıldı; sayfaya **henüz bağlı değil** |
+| AsistanYU arka ucu (`api/`, Cloudflare Worker) | Yazıldı; **yayınlanmadı** (AI for YU adresi, modeli ve anahtarı yer tutucu) |
+| RAG (yönetmelikler + kampüs) | Altyapı hazır; `rag/kaynaklar/` **boş (yer tutucu)** |
+| Teknoloji | Statik ön yüz + Cloudflare Worker + AI for YU (karar: 2026-12-02) |
 
 ## Kurulum
 
@@ -48,10 +49,14 @@ Yaşar Üniversitesi yeni personel oryantasyonu için yapay zekâ destekli web s
 ├── .cursorrules          # Cursor köprüsü
 ├── .github/copilot-instructions.md   # Copilot köprüsü
 ├── surum.json            # sürüm numarası
-└── docs/EKIP_KURULUM.md  # ekip açıklaması + hazır prompt + SSS
+├── docs/EKIP_KURULUM.md  # ekip açıklaması + hazır prompt + SSS
+├── asistan/              # AsistanYU sohbet penceresi + deneme sayfası
+├── api/                  # Cloudflare Worker: AsistanYU arka ucu
+├── rag/                  # RAG kaynakları (kaynaklar/) ve üretilmiş parcalar.json
+└── scripts/rag-derle.mjs # RAG derleyicisi
 ```
 
-Planlanan dizinler (`src/`, `asistan/`, `api/`, `rag/`, `scripts/`) için bkz. [AGENTS.md](AGENTS.md) §5.
+Asistanı yerelde deneme ve RAG kaynağı ekleme: [AGENTS.md](AGENTS.md) §5 ve [rag/kaynaklar/README.md](rag/kaynaklar/README.md).
 
 ## Günlük git akışı
 
@@ -86,4 +91,4 @@ Push reddedilirse `git pull --rebase` yapıp tekrar `git push`. `--force` kullan
 
 ## Yayın
 
-GitHub Pages, `main` dalının kökünü yayınlar. Ayrı bir derleme adımı yok.
+GitHub Pages, `main` dalının kökünü yayınlar. Ayrı bir derleme adımı yok. AsistanYU Worker'ı push ile yayınlanmaz; elle `cd api && npm run deploy` (proje sahibine sorulur).

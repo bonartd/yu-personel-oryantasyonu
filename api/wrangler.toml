@@ -1,0 +1,20 @@
+# AsistanYU arka ucu — YU Personel Oryantasyonu
+# Yayın: `cd api && npx wrangler@4 deploy` (elle; proje sahibine sorulur). Push bu Worker'ı yayınlamaz.
+name = "yu-oryantasyon-asistan"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SURUM = "0.2.0"
+# CORS yalnız bu kökenlere izinli (virgülle). Yerel deneme için localhost eklendi.
+IZINLI_KOKENLER = "https://bonartd.github.io,http://localhost:8000,http://127.0.0.1:8000"
+# AI for YU'nun OpenAI uyumlu taban adresi (aiforyu.com → API sayfasında yazar). YER TUTUCU: boş.
+AIFORYU_BASE_URL = ""
+# Model adı koda gömülmez; `GET <base_url>/v1/models` ile izinli modellerden seçilir. YER TUTUCU: boş.
+AIFORYU_MODEL = ""
+# IP başına dakikadaki istek sınırı
+DAKIKA_SINIRI = "10"
+
+# Sır (yalnız hesap sahibi girer; depoya, sohbete yazılmaz):
+#   npx wrangler@4 secret put AIFORYU_API_KEY
+# Yerel deneme için api/.dev.vars dosyası (depoya girmez); örnek: api/.dev.vars.example

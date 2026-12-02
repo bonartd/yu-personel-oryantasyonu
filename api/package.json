@@ -1,0 +1,12 @@
+{
+  "name": "yu-oryantasyon-asistan",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rag": "node ../scripts/rag-derle.mjs",
+    "dev": "npm run rag && npx wrangler@4 dev",
+    "deploy": "npm run rag && npx wrangler@4 deploy",
+    "test": "npm run rag && node test.mjs"
+  }
+}

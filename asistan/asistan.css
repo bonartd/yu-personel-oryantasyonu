@@ -1,0 +1,25 @@
+/* AsistanYU sohbet penceresi — sol alt. Tüm sınıflar "ayu-" önekli; sayfa stilleriyle çakışmaz. */
+.ayu-kok{--ayu-marka:#0b3d91;--ayu-zemin:#fff;--ayu-yazi:#16213a;--ayu-soluk:#5a6680;--ayu-cizgi:#dde3ee;--ayu-balon:#eef2fa;
+  position:fixed;left:16px;bottom:16px;z-index:9999;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ayu-yazi)}
+@media (prefers-color-scheme:dark){.ayu-kok:not([data-tema="light"]){--ayu-marka:#7fa6ff;--ayu-zemin:#151d31;--ayu-yazi:#e6ebf5;--ayu-soluk:#9aa6c0;--ayu-cizgi:#26314d;--ayu-balon:#1e2942}}
+.ayu-kok[data-tema="dark"]{--ayu-marka:#7fa6ff;--ayu-zemin:#151d31;--ayu-yazi:#e6ebf5;--ayu-soluk:#9aa6c0;--ayu-cizgi:#26314d;--ayu-balon:#1e2942}
+.ayu-kok *{box-sizing:border-box}
+.ayu-dugme{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;background:#0b3d91;color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ayu-dugme:focus-visible,.ayu-gonder:focus-visible,.ayu-kapat:focus-visible,.ayu-girdi:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.ayu-pencere{display:none;flex-direction:column;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 32px));background:var(--ayu-zemin);border:1px solid var(--ayu-cizgi);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ayu-kok.ayu-acik .ayu-pencere{display:flex}
+.ayu-kok.ayu-acik .ayu-dugme{display:none}
+.ayu-baslik{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0b3d91;color:#fff;font-weight:600}
+.ayu-kapat{border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 8px;border-radius:8px}
+.ayu-iletiler{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ayu-ileti{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ayu-ileti.ayu-asistan{align-self:flex-start;background:var(--ayu-balon)}
+.ayu-ileti.ayu-kullanici{align-self:flex-end;background:#0b3d91;color:#fff}
+.ayu-ileti.ayu-hata{align-self:flex-start;background:transparent;border:1px solid #b42318;color:#b42318}
+.ayu-kok[data-tema="dark"] .ayu-ileti.ayu-hata{border-color:#ff8a80;color:#ff8a80}
+.ayu-kaynak{display:block;margin-top:6px;font-size:12px;color:var(--ayu-soluk)}
+.ayu-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ayu-cizgi)}
+.ayu-girdi{flex:1;resize:none;border:1px solid var(--ayu-cizgi);border-radius:10px;padding:9px 10px;font:inherit;color:var(--ayu-yazi);background:var(--ayu-zemin)}
+.ayu-gonder{border:0;border-radius:10px;padding:0 14px;background:#0b3d91;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.ayu-gonder:disabled{opacity:.5;cursor:default}
+.ayu-not{padding:0 12px 8px;font-size:11px;color:var(--ayu-soluk)}

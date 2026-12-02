@@ -12,7 +12,7 @@ Kim hangi dosyalar üzerinde çalışıyor? Burada başkasının adına kayıtl�
 
 | Kim | Araç | Dosyalar | Başlangıç (YYYY-AA-GG SS:DD) |
 |---|---|---|---|
-| Cenk | Claude Code | api/, asistan/, rag/, scripts/rag-derle.mjs, AGENTS.md, README.md, .gitignore | 2026-12-02 10:00 |
+| | | | |
 
 <!-- Satır örneği:
 | Ayşe | Cursor | asistan/sohbet.js, asistan/sohbet.css | 2026-12-03 10:15 |
@@ -49,3 +49,15 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - **RAG kaynakları:** Hangi yönetmelikler ve kampüs belgeleri kullanılacak, herkese açık olabilirler mi? Belirlenmedi.
 - **Sıradaki adım:** (1) Teknoloji ve depo görünürlüğü kararını verin. (2) bonartd şifrelenmemiş kaynağı ve şifreleme betiğini depoya eklesin. (3) AsistanYU sohbet penceresi (sol alt) için ön yüz iskeleti. (4) AI for YU API anahtarı açılıp Worker sırrı olarak girilsin; RAG belgeleri toplansın.
 - **Commit:** c4784cf
+
+### 2026-12-02 10:40 — Cenk (Claude Code)
+- **Durum:** Tamamlandı
+- **Dosyalar:** api/ (wrangler.toml, package.json, .dev.vars.example, src/index.js, src/rag.js, test.mjs), asistan/ (asistan.js, asistan.css, deneme.html), rag/ (kaynaklar/README.md, parcalar.json), scripts/rag-derle.mjs, .gitignore, surum.json, AGENTS.md, README.md, TEAM_STATUS.md
+- **Yapılan iş:** Teknoloji kararı verildi: statik ön yüz + Cloudflare Worker + AI for YU (PHP yok). AsistanYU arka ucu (Worker: `POST /sohbet`, `GET /saglik`; köken, hız ve boyut sınırları; anahtar sözcükle RAG) ve sol alttaki sohbet penceresi yazıldı. `npm test` (sahte AI for YU ile) geçti; pencere yerelde sahte arka uçla tarayıcıda denendi. Sürüm 0.2.0.
+- **Yer tutucular / yapılmayanlar:**
+  - Worker **yayınlanmadı**; gerçek AI for YU ile hiç denenmedi. `api/wrangler.toml`'da `AIFORYU_BASE_URL` ve `AIFORYU_MODEL` boş; `AIFORYU_API_KEY` sırrı girilmedi.
+  - `rag/kaynaklar/` boş: asistan şu an her soruya "kaynak yok" der.
+  - Pencere `index.html`'e bağlı değil (şifreli çıktının kaynağı depoda yok). `asistan/deneme.html` yalnız deneme sayfasıdır; `data-api` yerel adresi gösterir.
+  - Hız sınırı bellek içi ve yaklaşık. Worker uçları site şifresinin arkasında değil; yalnız köken ve hız sınırıyla korunuyor.
+- **Sıradaki adım:** (1) Hesap sahibi aiforyu.com → API'de "YU Personel Oryantasyonu" için anahtar açsın; taban adres ve model `wrangler.toml`'a, anahtar `wrangler secret put` ile girilsin; sonra `cd api && npm run deploy`. (2) Yönetmelik ve kampüs belgeleri `rag/kaynaklar/`'a Markdown olarak eklensin (depo public: yalnız herkese açık belgeler). (3) bonartd site kaynağını eklesin ve pencereyi sayfaya bağlasın (`data-api` = Worker adresi). (4) Depo görünürlüğü kararı hâlâ açık.
+- **Commit:** bekliyor

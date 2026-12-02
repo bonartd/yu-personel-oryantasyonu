@@ -58,14 +58,17 @@ Proje: **YU Personel Oryantasyonu web sayfası** — Yaşar Üniversitesi yeni p
 - `index.html` **üretilmiş (şifrelenmiş) bir çıktı**dır; elle düzenlenemez. Şifrelenmemiş kaynağı ve şifreleme betiği **henüz depoda değil** (yer tutucu — bkz. TEAM_STATUS.md). Kaynak gelene kadar `index.html`'e yalnız onu üreten kişi (bonartd) dokunur.
 - `.nojekyll`: GitHub Pages'in Jekyll işlemesini kapatır; silme.
 
-### Teknoloji (karar bekliyor — yer tutucu)
+### Teknoloji (karar: 2026-12-02)
 
-- **GitHub Pages yalnız statik dosya sunar; PHP çalıştırmaz.** Bu yüzden önerilen yapı:
-  - **Ön yüz:** saf HTML/CSS/JS, GitHub Pages'te (şimdiki gibi).
-  - **AsistanYU arka ucu:** Cloudflare Worker (+ gerekirse D1). Tarayıcı Worker'a soru gönderir; Worker ilgili yönetmelik/kampüs parçalarını bulur (RAG) ve **AI for YU API**'sine (OpenAI uyumlu) iletir.
-  - **API anahtarı** yalnız Worker'da sır olarak durur (`npx wrangler secret put AIFORYU_API_KEY`); tarayıcıya ve depoya konmaz.
-- PHP istenirse Hostinger gibi PHP çalıştıran bir barındırma gerekir; bu durumda yayın akışı değişir. Karar verilince bu bölüm güncellenir.
-- Mevcut AsistanYU projesi (`snmzzcenk/asistanyu`, sesli asistan) yeniden kullanılabilir parçalar için incelenebilir; kod taşımadan önce sor.
+**Statik ön yüz + Cloudflare Worker.** PHP kullanılmıyor (GitHub Pages PHP çalıştırmaz).
+
+- **Ön yüz:** saf HTML/CSS/JS, GitHub Pages'te.
+- **AsistanYU penceresi:** `asistan/asistan.js` + `asistan/asistan.css` (bağımlılıksız, sol alt). Sayfaya iki satırla eklenir; Worker adresi `data-api` özniteliğiyle verilir. **Henüz `index.html`'e bağlı değil** (şifreli çıktının kaynağı depoda yok).
+- **AsistanYU arka ucu:** `api/` — Cloudflare Worker. `POST /sohbet` soruyu alır, `rag/parcalar.json` içinden ilgili parçaları seçer (anahtar sözcük eşleşmesi; gömme yok) ve **AI for YU API**'sine (OpenAI uyumlu) iletir. `GET /saglik` durum verir.
+- **Koruma:** izinli kökenler (`IZINLI_KOKENLER`), IP başına dakika sınırı (bellek içi, yaklaşık), istek boyutu ve soru uzunluğu sınırı.
+- **Sır:** `AIFORYU_API_KEY` yalnız Worker sırrıdır (`npx wrangler@4 secret put AIFORYU_API_KEY`; hesap sahibi girer). Tarayıcıya, depoya, sohbete konmaz. Yerel deneme için `api/.dev.vars` (depoya girmez).
+- **Yer tutucular:** `api/wrangler.toml` içinde `AIFORYU_BASE_URL` ve `AIFORYU_MODEL` boş; `rag/kaynaklar/` boş; Worker **yayınlanmadı**.
+- Mevcut AsistanYU projesi (`snmzzcenk/asistanyu`, sesli asistan) ayrı bir sistemdir; kod taşımadan önce sor.
 
 ### Nasıl çalıştırılır (yerel)
 
@@ -76,6 +79,16 @@ python3 -m http.server 8000
 ```
 
 Sonra tarayıcıda `http://localhost:8000`. (Web Crypto yalnız `localhost` ya da `https` üzerinde çalışır; dosyayı doğrudan çift tıklayarak açma.)
+
+AsistanYU'yu yerelde denemek için (ayrı bir uçbirimde):
+
+```bash
+cd api && npm run dev
+```
+
+Sonra `http://localhost:8000/asistan/deneme.html`. Gerçek yanıt için `api/.dev.vars` doldurulmalı (`api/.dev.vars.example`). Ağ gerektirmeyen denemeler: `cd api && npm test`.
+
+RAG kaynağı ekledikten sonra: `node scripts/rag-derle.mjs` (bkz. `rag/kaynaklar/README.md`).
 
 ### Dizin düzeni
 
@@ -92,23 +105,21 @@ Sonra tarayıcıda `http://localhost:8000`. (Web Crypto yalnız `localhost` ya d
 ├── .cursorrules          # Cursor köprüsü
 ├── .github/copilot-instructions.md   # Copilot köprüsü
 ├── surum.json            # sürüm numarası (0.x geliştirme)
-└── docs/EKIP_KURULUM.md  # ekip üyeleri için kurulum ve hazır prompt
+├── docs/EKIP_KURULUM.md  # ekip üyeleri için kurulum ve hazır prompt
+├── asistan/              # AsistanYU sohbet penceresi (asistan.js, asistan.css, deneme.html)
+├── api/                  # Cloudflare Worker: AsistanYU arka ucu (src/index.js, src/rag.js, test.mjs, wrangler.toml)
+├── rag/kaynaklar/        # yönetmelik ve kampüs belgeleri (.md; yalnız herkese açık olabilecek içerik) — şu an boş
+├── rag/parcalar.json     # üretilmiş çıktı: `node scripts/rag-derle.mjs`; elle düzenlenmez
+└── scripts/rag-derle.mjs # RAG kaynaklarını parçalara böler
 ```
 
-Planlanan (yer tutucu, karar verilince oluşturulacak):
-
-```
-src/          # şifrelenmemiş site kaynağı (HTML/CSS/JS)
-asistan/      # AsistanYU sohbet penceresi (ön yüz bileşeni)
-api/          # Cloudflare Worker: AsistanYU arka ucu (RAG + AI for YU)
-rag/          # yönetmelik ve kampüs belgeleri (yalnız herkese açık olabilecek içerik)
-scripts/      # şifreleme/derleme betikleri
-```
+Planlanan (yer tutucu): `src/` (şifrelenmemiş site kaynağı) ve şifreleme betiği — bonartd ekleyecek.
 
 ### Yayın akışı
 
 - **`main` dalına push = canlıya çıkış.** GitHub Pages `main` dalının kökünü yayınlar (`build_type: legacy`); push'tan 1–2 dakika sonra canlı adres güncellenir.
 - Canlı adres: https://bonartd.github.io/yu-personel-oryantasyonu/
+- **Worker push ile yayınlanmaz.** `api/` ya da `rag/` değişince elle: `cd api && npm run deploy` (önce proje sahibine sor). Ön yüzdeki `asistan/` ise push ile canlıya çıkar.
 - Yarım iş `main`'e push edilmeden önce kullanıcıya sor; gerekirse ayrı dalda çalışın.
 - Sayfa YU iç aracıdır: her sayfada `<meta name="robots" content="noindex, nofollow">` kalmalı.
 

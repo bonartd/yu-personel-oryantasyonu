@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AsistanYU deneme sayfası</title>
+<link rel="stylesheet" href="asistan.css">
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}</style>
+</head>
+<body>
+<h1>AsistanYU deneme sayfası</h1>
+<p>Bu sayfa yalnız sohbet penceresini denemek içindir; oryantasyon sitesinin parçası değildir. Pencere sol altta açılır.</p>
+<p>Yerel Worker ile denemek için: <code>cd api &amp;&amp; npm run dev</code>, sonra bu sayfayı <code>http://localhost:8000/asistan/deneme.html</code> adresinden aç.</p>
+<!-- data-api: yerel Worker. Canlıda Worker adresi yazılır (YER TUTUCU: Worker henüz yayınlanmadı). -->
+<script src="asistan.js" data-api="http://localhost:8787" defer></script>
+</body>
+</html>

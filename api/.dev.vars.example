@@ -1,0 +1,4 @@
+# Kopyala: cp .dev.vars.example .dev.vars  (gerçek değerler depoya girmez)
+AIFORYU_API_KEY=
+AIFORYU_BASE_URL=
+AIFORYU_MODEL=
