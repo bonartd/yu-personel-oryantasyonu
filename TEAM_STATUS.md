@@ -12,7 +12,7 @@ Kim hangi dosyalar üzerinde çalışıyor? Burada başkasının adına kayıtl�
 
 | Kim | Araç | Dosyalar | Başlangıç (YYYY-AA-GG SS:DD) |
 |---|---|---|---|
-| | | | |
+| Cenk | Claude Code | api/wrangler.toml, asistan/deneme.html, AGENTS.md, README.md | 2026-12-02 11:30 |
 
 <!-- Satır örneği:
 | Ayşe | Cursor | asistan/sohbet.js, asistan/sohbet.css | 2026-12-03 10:15 |
