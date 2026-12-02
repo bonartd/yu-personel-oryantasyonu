@@ -134,4 +134,4 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
 - **Yapılan iş:** Hesap sahibi `AIFORYU_API_KEY` sırrını girdi. Model proje sahibinin isteğiyle `qwen3.5:4b` → `aiforyu:27b` yapıldı ve Worker yeniden yayınlandı. Canlıda denendi: `/saglik` `hazir: true`; iki gerçek soru 200 döndü (2–4 sn), kaynak olmadığı için izin sorusuna "elimde kaynak yok" dedi. Tek satırlık değişiklik olduğu için "Aktif Çalışma" satırı açılmadı.
 - **Yapılmayanlar:** `rag/kaynaklar/` hâlâ boş; kaynaklı yanıt canlıda denenmedi. Pencere `index.html`'e bağlı değil. Tarayıcıdan (deneme sayfası) gerçek Worker ile uçtan uca deneme yapılmadı; yalnız curl ile.
 - **Sıradaki adım:** (1) Yönetmelik ve kampüs belgelerini `rag/kaynaklar/`'a ekleyin, `node scripts/rag-derle.mjs`, sonra `cd api && npm run deploy`. (2) bonartd pencereyi sayfaya bağlasın (`data-api` AGENTS.md'de).
-- **Commit:** bekliyor
+- **Commit:** 55d7c09
