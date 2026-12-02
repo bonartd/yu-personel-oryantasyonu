@@ -114,3 +114,16 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
 - **Yapılmayanlar:** `AIFORYU_API_KEY` sırrı girilmedi; gerçek AI for YU yanıtı hâlâ denenmedi, model doğrulanmadı. `rag/kaynaklar/` boş. Pencere `index.html`'e bağlı değil.
 - **Sıradaki adım:** Hesap sahibi `cd api && npx wrangler@4 secret put AIFORYU_API_KEY` ile anahtarı girer (yeniden yayın gerekmez). Sonra gerçek soru denenir; model `/v1/models` ile doğrulanır.
 - **Commit:** c9f9147
+
+### 2026-12-02 12:10 — Cenk (Claude Code)
+- **Durum:** Bloke (site kaynağı Burçin'de; istek Burçin'e)
+- **Dosyalar:** TEAM_STATUS.md
+- **Yapılan iş:** Cenk'in banner isteği kaydedildi; `index.html` şifreli çıktı olduğu için değişiklik yapılmadı. Rakamlar https://ik.yasar.edu.tr/sayilarla-ik/ sayfasından alındı (Kasım 2026).
+- **Sıradaki adım (Burçin, kaynak üzerinde):**
+  1. Sayfanın en üstündeki banner (hero) çok yüksek/geniş; belirgin biçimde daraltılsın.
+  2. "Video izle" düğmesi kaldırılsın.
+  3. Sayılar banner'ın altında değil yanında gösterilsin: solda başlık ve metin, sağda sayı kutuları (dar ekranda alta iner).
+  4. Sayılara eklenecekler: 624 tam zamanlı personel · 421 akademik personel · 203 idari personel · akademik personelin %57'si kadın · 16 ülkeden yabancı uyruklu öğretim elemanı ("16", İK sayfasındaki ülke listesi sayılarak çıkarıldı; sayfada toplam olarak yazmıyor).
+  5. Sayıların altına küçük not: "Kasım 2026 itibarıyla · Kaynak: İnsan Kaynakları Müdürlüğü".
+  - İstenirse kullanılabilecek diğer rakamlar: akademik kadro 65 Prof. Dr., 62 Doç. Dr., 103 Dr. Öğr. Üyesi, 22 Dr. Öğr. Gör., 84 Öğr. Gör., 85 Araş. Gör.; idari kadro 35 yönetim, 116 ofis, 22 teknik, 23 inşaat bakım-onarım, 7 destek hizmetleri; idari personelde %48 kadın, %52 erkek; akademik personelin %23'ü yurt dışı mezunu.
+- **Commit:** bekliyor
