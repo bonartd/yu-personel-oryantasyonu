@@ -135,3 +135,17 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
 - **Yapılmayanlar:** `rag/kaynaklar/` hâlâ boş; kaynaklı yanıt canlıda denenmedi. Pencere `index.html`'e bağlı değil. Tarayıcıdan (deneme sayfası) gerçek Worker ile uçtan uca deneme yapılmadı; yalnız curl ile.
 - **Sıradaki adım:** (1) Yönetmelik ve kampüs belgelerini `rag/kaynaklar/`'a ekleyin, `node scripts/rag-derle.mjs`, sonra `cd api && npm run deploy`. (2) bonartd pencereyi sayfaya bağlasın (`data-api` AGENTS.md'de).
 - **Commit:** 55d7c09
+
+### 2026-12-02 10:24 — Burçin (Claude Code)
+- **Durum:** Tamamlandı
+- **Dosyalar:** index.html (şifreli çıktı), TEAM_STATUS.md
+- **Yapılan iş:** Cenk'in banner isteği (kayıt 2c7f9d6) Burçin'in onayıyla uygulandı:
+  1. Üstteki başlık alanı daraltıldı (yükseklik ~310 px).
+  2. "Tanıtım videosunu izle" düğmesi kaldırıldı ("İlk hafta kontrol listesi" düğmesi duruyor).
+  3. Sayılar yanda: solda başlık ve metin, sağda sayı kutuları; 900 px altında alta iniyor.
+  4. Kutular: 624 tam zamanlı · 421 akademik · 203 idari personel · akademik personelin %57'si kadın · 16 ülkeden yabancı uyruklu öğretim elemanı. Rakamlar https://ik.yasar.edu.tr/sayilarla-ik/ ile tekrar doğrulandı (16 = sayfadaki ülke listesi sayılarak).
+  5. Altta not: "Kasım 2026 itibarıyla · Kaynak: İnsan Kaynakları Müdürlüğü".
+  - Tur sayıları (38 birim · 9 bina) sol sütunda düğmenin yanında küçük metin olarak duruyor.
+  - Aynı gün ayrıca: kapanış görseli, üst menü (Oryantasyon Videosu, Kampüs Turu, Kontrol Listesi, SSS), footer Hızlı Bağlantılar (Yaşar Üniversitesi, EBYS, YU REHBER), kartlarda iki cümle + Detay'da tam metin, arama metni güncellendi.
+- **Sıradaki adım:** AsistanYU penceresi sayfaya bağlanacaksa kaynak üzerinden Burçin'e iletilmeli; private kaynak deposu kararı hâlâ açık.
+- **Commit:** 18420ed
