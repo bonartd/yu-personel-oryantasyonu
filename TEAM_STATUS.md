@@ -126,4 +126,4 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   4. Sayılara eklenecekler: 624 tam zamanlı personel · 421 akademik personel · 203 idari personel · akademik personelin %57'si kadın · 16 ülkeden yabancı uyruklu öğretim elemanı ("16", İK sayfasındaki ülke listesi sayılarak çıkarıldı; sayfada toplam olarak yazmıyor).
   5. Sayıların altına küçük not: "Kasım 2026 itibarıyla · Kaynak: İnsan Kaynakları Müdürlüğü".
   - İstenirse kullanılabilecek diğer rakamlar: akademik kadro 65 Prof. Dr., 62 Doç. Dr., 103 Dr. Öğr. Üyesi, 22 Dr. Öğr. Gör., 84 Öğr. Gör., 85 Araş. Gör.; idari kadro 35 yönetim, 116 ofis, 22 teknik, 23 inşaat bakım-onarım, 7 destek hizmetleri; idari personelde %48 kadın, %52 erkek; akademik personelin %23'ü yurt dışı mezunu.
-- **Commit:** bekliyor
+- **Commit:** 2c7f9d6
