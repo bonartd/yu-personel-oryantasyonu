@@ -87,3 +87,14 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - YÜTAM konumu teyit edildi: **Y Blok, -2. kat** (önceki kayıttaki açık soru kapandı).
 - **Sıradaki adım:** Önceki kayıttaki "private kaynak deposu" kararı hâlâ açık.
 - **Commit:** b178c70, 553972b
+
+### 2026-12-02 09:48 — Burçin (Claude Code)
+- **Durum:** Tamamlandı
+- **Dosyalar:** index.html (şifreli çıktı), TEAM_STATUS.md
+- **Yapılan iş:**
+  - Belgeler/formlar/siteler bağlantıları artık her durak kartında Detay'a basmadan görünüyor (metnin altında).
+  - Sayfa altındaki ayrı "İnsan Kaynakları Müdürlüğü" ve "Bilgi İşlem Müdürlüğü" bölümleri kaldırıldı; bu ayrıntılı birim sayfaları ilgili durak kartında "Detay" ile kartın hemen altında açılıyor. Diğer birimlerde Detay; konum, e-posta ve web bilgisini gösteriyor.
+  - Sayfa sonunda yalnız İlk hafta kontrol listesi, SSS ve Kapanış kaldı. Menüdeki İK/BİM bağlantıları ilgili kartı açıyor.
+  - Footer: "Örnek birimler" sütunu ve "Hızlı bağlantılar" başlığı kaldırıldı.
+- **Sıradaki adım:** Private kaynak deposu kararı hâlâ açık.
+- **Commit:** e5bd987, d3c5785
