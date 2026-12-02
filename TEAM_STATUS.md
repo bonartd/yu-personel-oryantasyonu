@@ -12,7 +12,7 @@ Kim hangi dosyalar üzerinde çalışıyor? Burada başkasının adına kayıtl�
 
 | Kim | Araç | Dosyalar | Başlangıç (YYYY-AA-GG SS:DD) |
 |---|---|---|---|
-| | | | |
+| Cenk | Claude Code | api/, asistan/, rag/, scripts/rag-derle.mjs, AGENTS.md, README.md, .gitignore | 2026-12-02 10:00 |
 
 <!-- Satır örneği:
 | Ayşe | Cursor | asistan/sohbet.js, asistan/sohbet.css | 2026-12-03 10:15 |
