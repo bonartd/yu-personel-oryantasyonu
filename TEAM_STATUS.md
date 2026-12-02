@@ -61,3 +61,18 @@ En yeni kayıt **en altta**. Append-only: yalnız ekle, silme.
   - Hız sınırı bellek içi ve yaklaşık. Worker uçları site şifresinin arkasında değil; yalnız köken ve hız sınırıyla korunuyor.
 - **Sıradaki adım:** (1) Hesap sahibi aiforyu.com → API'de "YU Personel Oryantasyonu" için anahtar açsın; taban adres ve model `wrangler.toml`'a, anahtar `wrangler secret put` ile girilsin; sonra `cd api && npm run deploy`. (2) Yönetmelik ve kampüs belgeleri `rag/kaynaklar/`'a Markdown olarak eklensin (depo public: yalnız herkese açık belgeler). (3) bonartd site kaynağını eklesin ve pencereyi sayfaya bağlasın (`data-api` = Worker adresi). (4) Depo görünürlüğü kararı hâlâ açık.
 - **Commit:** 6f15689
+
+### 2026-12-02 09:30 — Burçin (Claude Code)
+- **Durum:** Tamamlandı
+- **Dosyalar:** index.html (şifreli çıktı), TEAM_STATUS.md
+- **Yapılan iş:** Oryantasyon sayfası güncellendi ve yayına alındı:
+  - Duraklar "Personel Oryantasyonu Seslendirme Metni - TAM" belgesindeki blok/kat bilgilerine göre 9 başlık altında yeniden gruplandı (Y Blok, Sağlık Kültür Spor Binası, S Blok, E Blok, A Blok, B Blok, C Blok, M Blok, Öğrenci Yurdu). Oda numaraları birim görev tanımı belgelerinden eklendi.
+  - Videodaki tıklanabilir etiketler artık dış siteye gitmiyor: video duraklıyor, sayfa ilgili birim kartına (İK → E Blok, BİM → M Blok) kayıyor, kart vurgulanıyor ve etiketle ilgili form/bağlantı öne çıkıyor; "Videoya dön" düğmesi ekli.
+  - Her durak kartının altında "Belgeler · Formlar · Siteler" bağlantıları var (birim belgelerindeki erişim adresleri ve İK formları).
+  - Şifre girişine ek olarak tek kişiye özel, şifre sormayan bir erişim bağlantısı desteği eklendi. Bağlantı kodu depoda yok; içerik iki ayrı anahtar yuvasıyla şifreleniyor, şifre değişse de bağlantı çalışır.
+- **Yer tutucular / açık kararlar:**
+  - **Site kaynağı depoya eklenmedi:** Depo public olduğu için şifrelenmemiş kaynak buraya konursa site içeriği herkese açık olur ve şifre anlamını yitirir. Öneri: kaynak ve şifreleme betiği için ayrı **private** depo + GitHub Actions ile bu depoya şifreli çıktının otomatik yüklenmesi. Karar bekliyor.
+  - YÜTAM konumu TAM metne göre "Y Blok, -2. kat" yazıldı; birim belgesinde "2. Kat" geçiyor, teyit bekliyor.
+  - Enerji Yönetim Sistemi eğitimi için üniversite sitesinde sayfa bulunamadı; video etiketi İK kartındaki "Farkındalık eğitimleri"ni vurguluyor.
+- **Sıradaki adım:** (1) Private kaynak deposu kararı verilsin; verilince kaynak + betik oraya taşınsın. (2) AsistanYU penceresi sayfaya bağlanacaksa bu, kaynak üzerinden yapılmalı (şifreli `index.html` elle düzenlenemez).
+- **Commit:** a54750e, 4b0da54, 59d1eaf, 4667942
