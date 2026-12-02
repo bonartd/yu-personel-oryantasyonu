@@ -11,8 +11,8 @@ IZINLI_KOKENLER = "https://bonartd.github.io,http://localhost:8000,http://127.0.
 # AI for YU'nun OpenAI uyumlu taban adresi (aiforyu.com → API sayfasında yazar; gizli değildir).
 AIFORYU_BASE_URL = "https://xfraoziegesiumubeegp.supabase.co/functions/v1/api"
 # Model adı koda gömülmez; `GET <base_url>/v1/models` ile izinli modellerden seçilir.
-# AI for YU belgelerindeki örnek model; anahtar girilince /v1/models ile doğrulanacak.
-AIFORYU_MODEL = "qwen3.5:4b"
+# Proje sahibinin seçimi (2026-12-02): AI for YU'nun 27B modeli. Değiştirince `npm run deploy` gerekir.
+AIFORYU_MODEL = "aiforyu:27b"
 # IP başına dakikadaki istek sınırı
 DAKIKA_SINIRI = "10"
 

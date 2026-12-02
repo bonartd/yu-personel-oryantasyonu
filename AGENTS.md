@@ -68,7 +68,8 @@ Proje: **YU Personel Oryantasyonu web sayfası** — Yaşar Üniversitesi yeni p
 - **Koruma:** izinli kökenler (`IZINLI_KOKENLER`), IP başına dakika sınırı (bellek içi, yaklaşık), istek boyutu ve soru uzunluğu sınırı.
 - **Sır:** `AIFORYU_API_KEY` yalnız Worker sırrıdır (`npx wrangler@4 secret put AIFORYU_API_KEY`; hesap sahibi girer). Tarayıcıya, depoya, sohbete konmaz. Yerel deneme için `api/.dev.vars` (depoya girmez).
 - **Worker adresi:** https://yu-oryantasyon-asistan.evren-vekil.workers.dev (yayında, 2026-12-02). Sayfaya eklerken `data-api` bu adrestir.
-- **Yer tutucular:** `rag/kaynaklar/` boş; `AIFORYU_API_KEY` sırrı girilmedi (girilene kadar `/sohbet` 503 döner). `AIFORYU_MODEL` (`qwen3.5:4b`) henüz `/v1/models` ile doğrulanmadı.
+- **Model:** `aiforyu:27b` (`api/wrangler.toml` → `AIFORYU_MODEL`; değişince yeniden yayın gerekir). Anahtar sırrı girildi; asistan canlıda yanıt veriyor.
+- **Yer tutucu:** `rag/kaynaklar/` boş; kaynak eklenene kadar asistan "elimde kaynak yok" der.
 - Mevcut AsistanYU projesi (`snmzzcenk/asistanyu`, sesli asistan) ayrı bir sistemdir; kod taşımadan önce sor.
 
 ### Nasıl çalıştırılır (yerel)
